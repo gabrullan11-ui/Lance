@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>     
+<meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>History of the Philippines</title>
+   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300 ;400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+   <style>
+       * {
+           margin: 0;
+           padding: 0;
+           box-sizing: border-box;
+       }
+
+       :root {
+           --gold: #ffcd00;
+           --blue: #0032a0;
+           --red: #ce1126;
+           --dark: #1a1a1a;
+           --light: #f5f5f5;
+       }
+
+       html {
+           scroll-behavior: smooth;
+       }
+
+       body {
+           font-family: 'Lato', sans-serif;
+           background: var(--light);
+           overflow-x: hidden;
+       }
+
+       h1, h2, h3, h4, h5, h6 {
+           font-family: 'Oswald', sans-serif;
+           text-transform: uppercase;
+           letter-spacing: 0.02em;
+       }
+
+       /* Navigation */
+       nav {
+           position: fixed;
+           top: 0;
+           left: 0;
+           right: 0;
+           z-index: 1000;
+           padding: 20px 50px;
+           transition: all 0.4s ease;
+       }
+
+       nav.scrolled {
+           background: rgba(26, 26, 26, 0.95);
+           backdrop-filter: blur(10px);
+           padding: 15px 50px;
+           box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+       }
+
+       .nav-container {
+           max-width: 1400px;
+           margin: 0 auto;
+           display: flex;
+           justify-content: space-between;
+           align-items: center;
+       }
+
+       .logo {
+           display: flex;
+           align-items: center;
+           gap: 12px;
+           text-decoration: none;
+       }
+
+       .logo-icon {
+           width: 45px;
+           height: 45px;
+           background: var(--gold);
+           border-radius: 50%;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           animation: pulse 2s infinite;
+       }
+
+       @keyframes pulse {
+           0%, 100% { transform: scale(1); }
+           50% { transform: scale(1.05); }
+       }
+
+       .logo-icon svg {
+           width: 28px;
+           height: 28px;
+           fill: var(--dark);
+       }
+
+       .logo-text {
+           color: white;
+           font-family: 'Oswald', sans-serif;
+           font-size: 1.4rem;
+           font-weight: 700;
+           text-transform: uppercase;
+           letter-spacing: 1px;
+       }
+
+       .nav-links {
+           display: flex;
+           gap: 35px;
+           list-style: none;
+       }
+
+       .nav-links a {
+           color: rgba(255,255,255,0.85);
+           text-decoration: none;
+           font-family: 'Oswald', sans-serif;
+           font-size: 0.9rem;
+           text-transform: uppercase;
+           letter-spacing: 1px;
+           position: relative;
+           transition: color 0.3s;
+       }
+
+       .nav-links a::after {
+           content: '';
+           position: absolute;
+           bottom: -5px;
+           left: 0;
+           width: 0;
+           height: 2px;
+           background: var(--gold);
+           transition: width 0.3s;
+       }
+
+       .nav-links a:hover {
+           color: var(--gold);
+       }
+
+       .nav-links a:hover::after {
+           width: 100%;
+       }
+
+       /* Hero Section */
+       .hero {
+           min-height: 100vh;
+           position: relative;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           overflow: hidden;
+       }
+
+       .hero-bg {
+           position: absolute;
+           inset: 0;
+           background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+       }
+
+       .hero-bg::before {
+           content: '';
+           position: absolute;
+           inset: 0;
+           background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg " viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="%23ffcd00" stroke-width="0.5" opacity="0.1"/><circle cx="50" cy="50" r="30" fill="none" stroke="%23ffcd00" stroke-width="0.3" opacity="0.1"/><circle cx="50" cy="50" r="20" fill="none" stroke="%23ffcd00" stroke-width="0.2" opacity="0.1"/></svg>');
+           background-size: 300px;
+           animation: rotate 60s linear infinite;
+       }
+
+       @keyframes rotate {
+           from { transform: rotate(0deg); }
+           to { transform: rotate(360deg); }
+       }
+
+       .floating-stars {
+           position: absolute;
+           inset: 0;
+           pointer-events: none;
+       }
+
+       .star {
+           position: absolute;
+           color: var(--gold);
+           animation: float 6s ease-in-out infinite;
+       }
+
+       .star:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+       .star:nth-child(2) { top: 25%; right: 15%; animation-delay: 1.5s; }
+       .star:nth-child(3) { bottom: 30%; left: 15%; animation-delay: 3s; }
+       .star:nth-child(4) { bottom: 20%; right: 10%; animation-delay: 4.5s; }
+
+       @keyframes float {
+           0%, 100% { transform: translateY(0) rotate(0deg); }
+           50% { transform: translateY(-20px) rotate(10deg); }
+       }
+
+       .hero-content {
+           position: relative;
+           z-index: 10;
+           text-align: center;
+           padding: 0 20px;
+           max-width: 900px;
+       }
+
+       .hero-title {
+           font-size: clamp(3rem, 10vw, 7rem);
+           font-weight: 700;
+           color: white;
+           line-height: 1;
+           margin-bottom: 10px;
+           opacity: 0;
+           animation: fadeInUp 1s ease forwards;
+       }
+
+       .hero-subtitle {
+           font-size: clamp(1.5rem, 4vw, 3rem);
+           font-weight: 500;
+           color: var(--gold);
+           margin-bottom: 25px;
+           opacity: 0;
+           animation: fadeInUp 1s ease 0.3s forwards;
+       }
+
+       .hero-desc {
+           font-size: 1.2rem;
+           color: rgba(255,255,255,0.8);
+           max-width: 600px;
+           margin: 0 auto 40px;
+           line-height: 1.7;
+           opacity: 0;
+           animation: fadeInUp 1s ease 0.5s forwards;
+       }
+
+       @keyframes fadeInUp {
+           from {
+               opacity: 0;
+               transform: translateY(40px);
+           }
+           to {
+               opacity: 1;
+               transform: translateY(0);
+           }
+       }
+
+       .hero-buttons {
+           display: flex;
+           gap: 20px;
+           justify-content: center;
+           flex-wrap: wrap;
+           opacity: 0;
+           animation: fadeInUp 1s ease 0.7s forwards;
+       }
+
+       .btn {
+           padding: 15px 35px;
+           font-family: 'Oswald', sans-serif;
+           font-size: 1rem;
+           text-transform: uppercase;
+           letter-spacing: 2px;
+           text-decoration: none;
+           border-radius: 4px;
+           transition: all 0.3s ease;
+           cursor: pointer;
+           border: none;
+       }
+
+       .btn-primary {
+           background: var(--gold);
+           color: var(--dark);
+       }
+
+       .btn-primary:hover {
+           transform: translateY(-3px);
+           box-shadow: 0 10px 30px rgba(255, 205, 0, 0.4);
+       }
+
+       .btn-secondary {
+           background: transparent;
+           color: white;
+           border: 2px solid white;
+       }
+
+       .btn-secondary:hover {
+           background: white;
+           color: var(--dark);
+           transform: translateY(-3px);
+       }
+
+       .scroll-indicator {
+           position: absolute;
+           bottom: 40px;
+           left: 50%;
+           transform: translateX(-50%);
+           display: flex;
+           flex-direction: column;
+           align-items: center;
+           gap: 10px;
+           opacity: 0;
+           animation: fadeIn 1s ease 1.2s forwards;
+       }
+
+       @keyframes fadeIn {
+           to { opacity: 1; }
+       }
+
+       .scroll-indicator span {
+           color: rgba(255,255,255,0.6);
+           font-size: 0.8rem;
+           text-transform: uppercase;
+           letter-spacing: 2px;
+       }
+
+       .scroll-mouse {
+           width: 26px;
+           height: 40px;
+           border: 2px solid rgba(255,255,255,0.4);
+           border-radius: 13px;
+           display: flex;
+           justify-content: center;
+           padding-top: 8px;
+       }
+
+       .scroll-dot {
+           width: 4px;
+           height: 8px;
+           background: var(--gold);
+           border-radius: 2px;
+           animation: scrollBounce 1.5s infinite;
+       }
+
+       @keyframes scrollBounce {
+           0%, 100% { transform: translateY(0); opacity: 1; }
+           50% { transform: translateY(10px); opacity: 0.5; }
+       }
+
+       /* Section Styles */
+       section {
+           padding: 100px 50px;
+       }
+
+       .container {
+           max-width: 1400px;
+           margin: 0 auto;
+       }
+
+       .section-header {
+           text-align: center;
+           margin-bottom: 70px;
+       }
+
+       .section-title {
+           font-size: clamp(2.5rem, 5vw, 4rem);
+           color: var(--dark);
+           margin-bottom: 15px;
+       }
+
+       .section-subtitle {
+           font-size: 1.1rem;
+           color: #666;
+           max-width: 600px;
+           margin: 0 auto;
+           line-height: 1.7;
+       }
+
+       .gold-line {
+           width: 80px;
+           height: 4px;
+           background: var(--gold);
+           margin: 25px auto;
+       }
+
+       /* Intro Section */
+       .intro {
+           background: white;
+       }
+
+       .intro-grid {
+           display: grid;
+           grid-template-columns: 1fr 1fr;
+           gap: 80px;
+           align-items: center;
+       }
+
+       .intro-content h2 {
+           font-size: clamp(2rem, 4vw, 3.5rem);
+           color: var(--dark);
+           margin-bottom: 10px;
+           line-height: 1.2;
+       }
+
+       .intro-content h2 span {
+           color: var(--gold);
+       }
+
+       .intro-content p {
+           font-size: 1.1rem;
+           color: #555;
+           line-height: 1.9;
+           margin-bottom: 25px;
+       }
+
+       .intro-image {
+           position: relative;
+       }
+
+       .intro-image img {
+           width: 100%;
+           border-radius: 10px;
+           box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+       }
+
+       .intro-image::before {
+           content: '';
+           position: absolute;
+           bottom: -30px;
+           left: -30px;
+           width: 150px;
+           height: 150px;
+           border: 4px solid var(--gold);
+           border-radius: 10px;
+           z-index: -1;
+       }
+
+       .intro-image::after {
+           content: '';
+           position: absolute;
+           top: -20px;
+           right: -20px;
+           width: 100px;
+           height: 100px;
+           background: rgba(255, 205, 0, 0.2);
+           border-radius: 10px;
+           z-index: -1;
+       }
+
+       /* Eras Section */
+       .eras {
+           background: var(--dark);
+       }
+
+       .eras .section-title {
+           color: white;
+       }
+
+       .eras .section-subtitle {
+           color: rgba(255,255,255,0.6);
+       }
+
+       .eras-grid {
+           display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+           gap: 30px;
+       }
+
+       .era-card {
+           position: relative;
+           border-radius: 15px;
+           overflow: hidden;
+           cursor: pointer;
+           height: 450px;
+       }
+
+       .era-card-bg {
+           position: absolute;
+           inset: 0;
+           background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+           transition: transform 0.5s ease;
+       }
+
+       .era-card:hover .era-card-bg {
+           transform: scale(1.1);
+       }
+
+       .era-card-overlay {
+           position: absolute;
+           inset: 0;
+           background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.1) 100%);
+           transition: all 0.4s ease;
+       }
+
+       .era-card:hover .era-card-overlay {
+           background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 100%);
+       }
+
+       .era-card-content {
+           position: absolute;
+           bottom: 0;
+           left: 0;
+           right: 0;
+           padding: 35px;
+           color: white;
+       }
+
+       .era-year {
+           display: inline-block;
+           background: var(--gold);
+           color: var(--dark);
+           padding: 5px 15px;
+           font-family: 'Oswald', sans-serif;
+           font-size: 0.9rem;
+           border-radius: 3px;
+           margin-bottom: 15px;
+       }
+
+       .era-card h3 {
+           font-size: 1.8rem;
+           margin-bottom: 8px;
+       }
+
+       .era-card h4 {
+           font-size: 1rem;
+           color: rgba(255,255,255,0.6);
+           font-weight: 400;
+           margin-bottom: 15px;
+       }
+
+       .era-card p {
+           font-size: 0.95rem;
+           line-height: 1.7;
+           color: rgba(255,255,255,0.7);
+           opacity: 0;
+           transform: translateY(20px);
+           transition: all 0.4s ease;
+       }
+
+       .era-card:hover p {
+           opacity: 1;
+           transform: translateY(0);
+       }
+
+       .era-card-border {
+           position: absolute;
+           inset: 0;
+           border: 2px solid transparent;
+           border-radius: 15px;
+           transition: border-color 0.4s ease;
+       }
+
+       .era-card:hover .era-card-border {
+           border-color: var(--gold);
+       }
+
+       /* Heroes Section */
+       .heroes {
+           background: var(--light);
+       }
+
+       .heroes-grid {
+           display: grid;
+           grid-template-columns: 2fr 1fr 1fr;
+           gap: 30px;
+       }
+
+       .hero-card {
+           position: relative;
+           border-radius: 15px;
+           overflow: hidden;
+           box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+           transition: all 0.4s ease;
+       }
+
+       .hero-card:hover {
+           transform: translateY(-10px);
+           box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+       }
+
+       .hero-card.featured {
+           grid-row: span 1;
+       }
+
+       .hero-card-image {
+           height: 100%;
+           min-height: 400px;
+           background: linear-gradient(135deg, #3d3d3d 0%, #2d2d2d 100%);
+           position: relative;
+       }
+
+       .hero-card-overlay {
+           position: absolute;
+           inset: 0;
+           background: linear-gradient(to top, rgba(26,26,26,0.95) 0%, rgba(26,26,26,0.3) 50%, transparent 100%);
+       }
+
+       .hero-card-content {
+           position: absolute;
+           bottom: 0;
+           left: 0;
+           right: 0;
+           padding: 30px;
+           color: white;
+       }
+
+       .hero-card.featured .hero-card-content {
+           padding: 40px;
+       }
+
+       .hero-badge {
+           display: inline-block;
+           background: var(--gold);
+           color: var(--dark);
+           padding: 4px 12px;
+           font-family: 'Oswald', sans-serif;
+           font-size: 0.75rem;
+           text-transform: uppercase;
+           letter-spacing: 1px;
+           border-radius: 3px;
+           margin-bottom: 15px;
+       }
+
+       .hero-card h3 {
+           font-size: 1.5rem;
+           margin-bottom: 5px;
+       }
+
+       .hero-card.featured h3 {
+           font-size: 2.2rem;
+       }
+
+       .hero-card h4 {
+           font-size: 0.95rem;
+           color: var(--gold);
+           font-weight: 400;
+           margin-bottom: 15px;
+       }
+
+       .hero-card p {
+           font-size: 0.9rem;
+           line-height: 1.7;
+           color: rgba(255,255,255,0.7);
+       }
+
+       /* Culture Section */
+       .culture {
+           background: var(--dark);
+           position: relative;
+       }
+
+       .culture::before {
+           content: '';
+           position: absolute;
+           inset: 0;
+           background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+           background-size: 40px 40px;
+       }
+
+       .culture .section-title {
+           color: white;
+       }
+
+       .culture .section-subtitle {
+           color: rgba(255,255,255,0.6);
+       }
+
+       .culture-grid {
+           display: grid;
+           grid-template-columns: repeat(3, 1fr);
+           gap: 40px;
+           position: relative;
+           z-index: 1;
+       }
+
+       .culture-card {
+           background: rgba(255,255,255,0.05);
+           border: 1px solid rgba(255,255,255,0.1);
+           border-radius: 20px;
+           padding: 50px 35px;
+           text-align: center;
+           transition: all 0.4s ease;
+       }
+
+       .culture-card:hover {
+           background: rgba(255,255,255,0.1);
+           border-color: rgba(255, 205, 0, 0.3);
+           transform: translateY(-10px);
+       }
+
+       .culture-icon {
+           width: 80px;
+           height: 80px;
+           background: rgba(255, 205, 0, 0.15);
+           border-radius: 20px;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           margin: 0 auto 30px;
+           animation: float 5s ease-in-out infinite;
+       }
+
+       .culture-icon svg {
+           width: 40px;
+           height: 40px;
+           fill: var(--gold);
+       }
+
+       .culture-card h3 {
+           color: white;
+           font-size: 1.5rem;
+           margin-bottom: 20px;
+       }
+
+       .culture-card p {
+           color: rgba(255,255,255,0.6);
+           line-height: 1.8;
+           font-size: 0.95rem;
+       }
+
+       /* Timeline Section */
+       .timeline {
+           background: white;
+       }
+
+       .timeline-container {
+           max-width: 900px;
+           margin: 0 auto;
+           position: relative;
+       }
+
+       .timeline-line {
+           position: absolute;
+           left: 50%;
+           top: 0;
+           bottom: 0;
+           width: 3px;
+           background: #e0e0e0;
+           transform: translateX(-50%);
+       }
+
+       .timeline-progress {
+           position: absolute;
+           left: 50%;
+           top: 0;
+           width: 3px;
+           background: var(--gold);
+           transform: translateX(-50%);
+           height: 0;
+           transition: height 2s ease;
+       }
+
+       .timeline-item {
+           display: flex;
+           justify-content: flex-end;
+           padding-right: 50%;
+           position: relative;
+           margin-bottom: 50px;
+       }
+
+       .timeline-item:nth-child(even) {
+           justify-content: flex-start;
+           padding-right: 0;
+           padding-left: 50%;
+       }
+
+       .timeline-dot {
+           position: absolute;
+           left: 50%;
+           top: 10px;
+           width: 20px;
+           height: 20px;
+           background: var(--gold);
+           border: 4px solid white;
+           border-radius: 50%;
+           transform: translateX(-50%);
+           box-shadow: 0 0 0 3px var(--gold);
+           z-index: 10;
+       }
+
+       .timeline-dot::after {
+           content: '';
+           position: absolute;
+           inset: -8px;
+           border-radius: 50%;
+           background: var(--gold);
+           opacity: 0.3;
+           animation: pulse-ring 2s infinite;
+       }
+
+       @keyframes pulse-ring {
+           0% { transform: scale(1); opacity: 0.3; }
+           100% { transform: scale(1.5); opacity: 0; }
+       }
+
+       .timeline-content {
+           background: white;
+           padding: 25px 30px;
+           border-radius: 10px;
+           box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+           max-width: 380px;
+           margin: 0 30px;
+           transition: all 0.3s ease;
+       }
+
+       .timeline-content:hover {
+           transform: translateY(-5px);
+           box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+       }
+
+       .timeline-year {
+           font-family: 'Oswald', sans-serif;
+           font-size: 2rem;
+           color: var(--gold);
+           font-weight: 700;
+           margin-bottom: 5px;
+       }
+
+       .timeline-title {
+           font-size: 1.2rem;
+           color: var(--dark);
+           margin-bottom: 10px;
+       }
+
+       .timeline-desc {
+           color: #666;
+           font-size: 0.9rem;
+           line-height: 1.6;
+       }
+
+       /* CTA Section */
+       .cta {
+           background: linear-gradient(135deg, var(--blue) 0%, #002080 100%);
+           position: relative;
+           overflow: hidden;
+       }
+
+       .cta::before {
+           content: '';
+           position: absolute;
+           top: -50%;
+           right: -20%;
+           width: 600px;
+           height: 600px;
+           background: radial-gradient(circle, rgba(255,205,0,0.15) 0%, transparent 70%);
+           border-radius: 50%;
+       }
+
+       .cta::after {
+           content: '';
+           position: absolute;
+           bottom: -30%;
+           left: -10%;
+           width: 400px;
+           height: 400px;
+           background: radial-gradient(circle, rgba(255,205,0,0.1) 0%, transparent 70%);
+           border-radius: 50%;
+       }
+
+       .cta-content {
+           text-align: center;
+           position: relative;
+           z-index: 1;
+       }
+
+       .cta h2 {
+           font-size: clamp(2.5rem, 5vw, 4rem);
+           color: white;
+           margin-bottom: 20px;
+       }
+
+       .cta p {
+           font-size: 1.2rem;
+           color: rgba(255,255,255,0.8);
+           max-width: 600px;
+           margin: 0 auto 40px;
+           line-height: 1.7;
+       }
+
+       /* Footer */
+       footer {
+           background: var(--dark);
+           padding: 60px 50px 30px;
+       }
+
+       .footer-grid {
+           display: grid;
+           grid-template-columns: 2fr 1fr 1fr;
+           gap: 60px;
+           margin-bottom: 50px;
+       }
+
+       .footer-brand {
+           color: white;
+       }
+
+       .footer-brand .logo {
+           margin-bottom: 20px;
+       }
+
+       .footer-brand p {
+           color: rgba(255,255,255,0.6);
+           line-height: 1.8;
+           max-width: 300px;
+       }
+
+       .footer-links h4 {
+           color: white;
+           font-size: 1.1rem;
+           margin-bottom: 25px;
+       }
+
+       .footer-links ul {
+           list-style: none;
+       }
+
+       .footer-links li {
+           margin-bottom: 12px;
+       }
+
+       .footer-links a {
+           color: rgba(255,255,255,0.6);
+           text-decoration: none;
+           transition: color 0.3s;
+           display: inline-flex;
+           align-items: center;
+           gap: 8px;
+       }
+
+       .footer-links a::before {
+           content: '';
+           width: 0;
+           height: 2px;
+           background: var(--gold);
+           transition: width 0.3s;
+       }
+
+       .footer-links a:hover {
+           color: var(--gold);
+       }
+
+       .footer-links a:hover::before {
+           width: 15px;
+       }
+
+       .social-links {
+           display: flex;
+           gap: 15px;
+       }
+
+       .social-links a {
+           width: 45px;
+           height: 45px;
+           background: rgba(255,255,255,0.1);
+           border-radius: 50%;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           transition: all 0.3s;
+       }
+
+       .social-links a:hover {
+           background: var(--gold);
+           transform: translateY(-3px);
+       }
+
+       .social-links svg {
+           width: 20px;
+           height: 20px;
+           fill: white;
+       }
+
+       .footer-bottom {
+           border-top: 1px solid rgba(255,255,255,0.1);
+           padding-top: 30px;
+           text-align: center;
+       }
+
+       .footer-bottom p {
+           color: rgba(255,255,255,0.4);
+           font-size: 0.9rem;
+       }
+
+       /* Scroll Animations */
+       .reveal {
+           opacity: 0;
+           transform: translateY(50px);
+           transition: all 0.8s ease;
+       }
+
+       .reveal.active {
+           opacity: 1;
+           transform: translateY(0);
+       }
+
+       /* Responsive */
+       @media (max-width: 1024px) {
+           .intro-grid {
+               grid-template-columns: 1fr;
+               gap: 50px;
+           }
+
+           .heroes-grid {
+               grid-template-columns: 1fr;
+           }
+
+           .culture-grid {
+               grid-template-columns: 1fr;
+           }
+
+           .footer-grid {
+               grid-template-columns: 1fr;
+               gap: 40px;
+           }
+       }
+
+       @media (max-width: 768px) {
+           nav {
+               padding: 15px 20px;
+           }
+
+           .nav-links {
+               display: none;
+           }
+
+           section {
+               padding: 70px 20px;
+           }
+
+           .timeline-item,
+           .timeline-item:nth-child(even) {
+               padding: 0 0 0 40px;
+               justify-content: flex-start;
+           }
+
+           .timeline-line,
+           .timeline-progress {
+               left: 15px;
+           }
+
+           .timeline-dot {
+               left: 15px;
+           }
+
+           .timeline-content {
+               margin: 0;
+               max-width: 100%;
+           }
+
+           .eras-grid {
+               grid-template-columns: 1fr;
+           }
+
+           .hero-buttons {
+               flex-direction: column;
+               align-items: center;
+           }
+
+           .btn {
+               width: 100%;
+               max-width: 280px;
+           }
+       }
+   </style>
+</head>
+<body>
+
+   <!-- Navigation -->
+   <nav id="navbar">
+       <div class="nav-container">
+           <a href="#" class="logo">
+               <div class="logo-icon">
+                   <svg viewBox="0 0 24 24"><path d="M12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2Z"/></svg>
+               </div>
+               <span class="logo-text">Philippines History</span>
+           </a>
+           <ul class="nav-links">
+               <li><a href="#home">Home</a></li>
+               <li><a href="#eras">Eras</a></li>
+               <li><a href="#heroes">Heroes</a></li>
+               <li><a href="#culture">Culture</a></li>
+               <li><a href="#timeline">Timeline</a></li>
+           </ul>
+       </div>
+   </nav>
+
+   <!-- Hero Section -->
+   <section class="hero" id="home">
+       <div class="hero-bg"></div>
+       <div class="floating-stars">
+           <svg class="star" width="35" height="35" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2Z"/></svg>
+           <svg class="star" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2Z"/></svg>
+           <svg class="star" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2Z"/></svg>
+           <svg class="star" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2Z"/></svg>
+       </div>
+       <div class="hero-content">
+           <h1 class="hero-title">Philippines</h1>
+           <h2 class="hero-subtitle">History</h2>
+           <p class="hero-desc">Discover the rich tapestry of a nation—from ancient kingdoms to modern democracy. A story of resilience, revolution, and rebirth.</p>
+           <div class="hero-buttons">
+               <a href="#eras" class="btn btn-primary">Begin the Journey</a>
+               <a href="#timeline" class="btn btn-secondary">Explore Timeline</a>
+           </div>
+       </div>
+       <div class="scroll-indicator">
+           <span>Scroll</span>
+           <div class="scroll-mouse">
+               <div class="scroll-dot"></div>
+           </div>
+       </div>
+   </section>
+
+   <!-- Introduction Section -->
+   <section class="intro">
+       <div class="container">
+           <div class="intro-grid">
+               <div class="intro-content reveal">
+                   <h2>A Story of <span>Resilience</span></h2>
+                   <div class="gold-line" style="margin: 20px 0;"></div>
+                   <p>From ancient kingdoms trading with Chinese merchants, through centuries of Spanish rule, American influence, and Japanese occupation—the Philippines has emerged as a vibrant democracy with a unique cultural identity that blends East and West.</p>
+                   <p>This archipelago of over 7,600 islands has witnessed the rise and fall of empires, the birth of revolutions, and the unbreakable spirit of a people who continue to shape their destiny.</p>
+                   <a href="#eras" class="btn btn-primary" style="display: inline-block; margin-top: 10px;">Discover the Eras</a>
+               </div>
+               <div class="intro-image reveal">
+                   <div style="background: linear-gradient(135deg, #4a4a4a 0%, #2d2d2d 100%); height: 450px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.3); font-size: 1.2rem;">
+                       Pre-colonial Philippines
+                   </div>
+               </div>
+           </div>
+       </div>
+   </section>
+
+   <!-- Historical Eras Section -->
+   <section class="eras" id="eras">
+       <div class="container">
+           <div class="section-header reveal">
+               <h2 class="section-title">Historical Eras</h2>
+               <p class="section-subtitle">Journey through the defining periods of Philippine history</p>
+               <div class="gold-line"></div>
+           </div>
+           <div class="eras-grid">
+               <div class="era-card reveal">
+                   <div class="era-card-bg"></div>
+                   <div class="era-card-overlay"></div>
+                   <div class="era-card-border"></div>
+                   <div class="era-card-content">
+                       <span class="era-year">900 - 1521</span>
+                       <h3>Kingdoms of the Pearl</h3>
+                       <h4>Pre-Colonial Period</h4>
+                       <p>Before the Spanish arrived, the Philippines was a collection of thriving barangays—small kingdoms ruled by datus. These early Filipinos traded with Chinese, Japanese, and Malay merchants, developing rich spiritual traditions and a unique writing system called Baybayin.</p>
+                   </div>
+               </div>
+               <div class="era-card reveal">
+                   <div class="era-card-bg" style="background: linear-gradient(135deg, #1a3a5c 0%, #0d1f33 100%);"></div>
+                   <div class="era-card-overlay"></div>
+                   <div class="era-card-border"></div>
+                   <div class="era-card-content">
+                       <span class="era-year">1521 - 1898</span>
+                       <h3>Three Centuries of Spain</h3>
+                       <h4>Spanish Colonial Period</h4>
+                       <p>Ferdinand Magellan's arrival in 1521 marked the beginning of 333 years of Spanish rule. The Spanish introduced Christianity, established the encomienda system, and built magnificent churches. This period also saw the rise of Filipino nationalism.</p>
+                   </div>
+               </div>
+               <div class="era-card reveal">
+                   <div class="era-card-bg" style="background: linear-gradient(135deg, #3d4a5c 0%, #2a333f 100%);"></div>
+                   <div class="era-card-overlay"></div>
+                   <div class="era-card-border"></div>
+                   <div class="era-card-content">
+                       <span class="era-year">1898 - 1946</span>
+                       <h3>The New Colonizers</h3>
+                       <h4>American Period</h4>
+                       <p>Following the Spanish-American War, the Philippines became a U.S. territory. The Americans established public education, built infrastructure, and promised eventual independence. However, this period also saw the bloody Philippine-American War.</p>
+                   </div>
+               </div>
+               <div class="era-card reveal">
+                   <div class="era-card-bg" style="background: linear-gradient(135deg, #4a4035 0%, #2d2620 100%);"></div>
+                   <div class="era-card-overlay"></div>
+                   <div class="era-card-border"></div>
+                   <div class="era-card-content">
+                       <span class="era-year">1942 - 1945</span>
+                       <h3>Dark Days of War</h3>
+                       <h4>Japanese Occupation</h4>
+                       <p>World War II brought Japanese occupation and unimaginable suffering. The Bataan Death March, the destruction of Manila, and countless atrocities marked this dark chapter. Yet the Filipino people resisted, fighting alongside Allied forces.</p>
+                   </div>
+               </div>
+               <div class="era-card reveal">
+                   <div class="era-card-bg" style="background: linear-gradient(135deg, #5c1a1a 0%, #330d0d 100%);"></div>
+                   <div class="era-card-overlay"></div>
+                   <div class="era-card-border"></div>
+                   <div class="era-card-content">
+                       <span class="era-year">1946 - Present</span>
+                       <h3>Birth of a Nation</h3>
+                       <h4>Independence to Present</h4>
+                       <p>On July 4, 1946, the Philippines finally gained true independence. The nation has since navigated challenges including dictatorship, the EDSA People Power Revolution in 1986, and continues to build its future as a sovereign democracy.</p>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </section>
+
+   <!-- Heroes Section -->
+   <section class="heroes" id="heroes">
+       <div class="container">
+           <div class="section-header reveal">
+               <h2 class="section-title">Voices of the Past</h2>
+               <p class="section-subtitle">Meet the people who shaped a nation</p>
+               <div class="gold-line"></div>
+           </div>
+           <div class="heroes-grid">
+               <div class="hero-card featured reveal">
+                   <div class="hero-card-image">
+                       <div class="hero-card-overlay"></div>
+                       <div class="hero-card-content">
+                           <span class="hero-badge">Featured Hero</span>
+                           <h3>José Rizal</h3>
+                           <h4>The National Hero</h4>
+                           <p>Doctor, writer, and revolutionary. His novels Noli Me Tángere and El Filibusterismo awakened Filipino consciousness and inspired a revolution. Executed in 1896, his martyrdom galvanized the fight for independence.</p>
+                       </div>
+                   </div>
+               </div>
+               <div class="hero-card reveal">
+                   <div class="hero-card-image" style="min-height: 350px;">
+                       <div class="hero-card-overlay"></div>
+                       <div class="hero-card-content">
+                           <h3>Lapu-Lapu</h3>
+                           <h4>The First Hero</h4>
+                           <p>Chieftain of Mactan who defeated Ferdinand Magellan in 1521.</p>
+                       </div>
+                   </div>
+               </div>
+               <div class="hero-card reveal">
+                   <div class="hero-card-image" style="min-height: 350px;">
+                       <div class="hero-card-overlay"></div>
+                       <div class="hero-card-content">
+                           <h3>Andres Bonifacio</h3>
+                           <h4>The Supremo</h4>
+                           <p>Founded the Katipunan movement in 1892, sparking the revolution.</p>
+                       </div>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </section>
+
+   <!-- Culture Section -->
+   <section class="culture" id="culture">
+       <div class="container">
+           <div class="section-header reveal">
+               <h2 class="section-title">The Filipino Soul</h2>
+               <p class="section-subtitle">Culture that binds generations</p>
+               <div class="gold-line"></div>
+           </div>
+           <div class="culture-grid">
+               <div class="culture-card reveal">
+                   <div class="culture-icon">
+                       <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                   </div>
+                   <h3>Time-Honored Traditions</h3>
+                   <p>From fiestas honoring patron saints to age-old rituals like pagmamano and bayanihan, Filipino traditions reflect a deep spirituality and strong community bonds that have endured for centuries.</p>
+               </div>
+               <div class="culture-card reveal">
+                   <div class="culture-icon">
+                       <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                   </div>
+                   <h3>Artistic Expression</h3>
+                   <p>Music, dance, literature, and visual arts that tell the Filipino story—from the haunting melodies of kundiman to the vibrant colors of jeepney art and contemporary masterpieces.</p>
+               </div>
+               <div class="culture-card reveal">
+                   <div class="culture-icon">
+                       <svg viewBox="0 0 24 24"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>
+                   </div>
+                   <h3>Flavors of the Islands</h3>
+                   <p>A delicious fusion of Malay, Chinese, Spanish, and American influences—each dish from adobo to sinigang tells a story of cultural exchange and culinary innovation.</p>
+               </div>
+           </div>
+       </div>
+   </section>
+
+   <!-- Timeline Section -->
+   <section class="timeline" id="timeline">
+       <div class="container">
+           <div class="section-header reveal">
+               <h2 class="section-title">The March of Years</h2>
+               <p class="section-subtitle">Key moments that shaped a nation</p>
+               <div class="gold-line"></div>
+           </div>
+           <div class="timeline-container">
+               <div class="timeline-line"></div>
+               <div class="timeline-progress" id="timelineProgress"></div>
+               
+               <div class="timeline-item reveal">
+                   <div class="timeline-dot"></div>
+                   <div class="timeline-content">
+                       <div class="timeline-year">1521</div>
+                       <div class="timeline-title">First Contact</div>
+                       <div class="timeline-desc">Ferdinand Magellan arrives in the Philippines</div>
+                   </div>
+               </div>
+               
+               <div class="timeline-item reveal">
+                   <div class="timeline-dot"></div>
+                   <div class="timeline-content">
+                       <div class="timeline-year">1565</div>
+                       <div class="timeline-title">Spanish Rule Begins</div>
+                       <div class="timeline-desc">Miguel López de Legazpi establishes Spanish colony</div>
+                   </div>
+               </div>
+               
+               <div class="timeline-item reveal">
+                   <div class="timeline-dot"></div>
+                   <div class="timeline-content">
+                       <div class="timeline-year">1872</div>
+                       <div class="timeline-title">Gomburza Executed</div>
+                       <div class="timeline-desc">Martyrdom of three Filipino priests sparks nationalism</div>
+                   </div>
+               </div>
+               
+               <div class="timeline-item reveal">
+                   <div class="timeline-dot"></div>
+                   <div class="timeline-content">
+                       <div class="timeline-year">1896</div>
+                       <div class="timeline-title">The Revolution</div>
+                       <div class="timeline-desc">Katipunan launches revolt against Spain</div>
+                   </div>
+               </div>
+               
+               <div class="timeline-item reveal">
+                   <div class="timeline-dot"></div>
+                   <div class="timeline-content">
+                       <div class="timeline-year">1898</div>
+                       <div class="timeline-title">Philippine Independence</div>
+                       <div class="timeline-desc">Declaration of independence from Spain</div>
+                   </div>
+               </div>
+               
+               <div class="timeline-item reveal">
+                   <div class="timeline-dot"></div>
+                   <div class="timeline-content">
+                       <div class="timeline-year">1942</div>
+                       <div class="timeline-title">Japanese Invasion</div>
+                       <div class="timeline-desc">Japan occupies the Philippines during WWII</div>
+                   </div>
+               </div>
+               
+               <div class="timeline-item reveal">
+                   <div class="timeline-dot"></div>
+                   <div class="timeline-content">
+                       <div class="timeline-year">1946</div>
+                       <div class="timeline-title">True Independence</div>
+                       <div class="timeline-desc">Republic of the Philippines established</div>
+                   </div>
+               </div>
+               
+               <div class="timeline-item reveal">
+                   <div class="timeline-dot"></div>
+                   <div class="timeline-content">
+                       <div class="timeline-year">1986</div>
+                       <div class="timeline-title">People Power</div>
+                       <div class="timeline-desc">EDSA Revolution restores democracy</div>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </section>
+
+   <!-- CTA Section -->
+   <section class="cta">
+       <div class="container">
+           <div class="cta-content reveal">
+               <h2>Your Journey Doesn't End Here</h2>
+               <p>Dive deeper into the rich history, vibrant culture, and warm hospitality of the Philippines.</p>
+               <div class="hero-buttons" style="justify-content: center;">
+                   <a href="#" class="btn btn-primary">Explore Resources</a>
+                   <a href="#" class="btn btn-secondary">Plan a Visit</a>
+               </div>
+           </div>
+       </div>
+   </section>
+
+   <!-- Footer -->
+   <footer>
+       <div class="container">
+           <div class="footer-grid">
+               <div class="footer-brand">
+                   <a href="#" class="logo">
+                       <div class="logo-icon">
+                           <svg viewBox="0 0 24 24"><path d="M12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2Z"/></svg>
+                       </div>
+                       <span class="logo-text">Philippines History</span>
+                   </a>
+                   <p>Honoring the past, inspiring the future. Discover the rich tapestry of Philippine history.</p>
+               </div>
+               <div class="footer-links">
+                   <h4>Quick Links</h4>
+                   <ul>
+                       <li><a href="#home">Home</a></li>
+                       <li><a href="#eras">Historical Eras</a></li>
+                       <li><a href="#heroes">Key Figures</a></li>
+                       <li><a href="#timeline">Timeline</a></li>
+                   </ul>
+               </div>
+               <div class="footer-links">
+                   <h4>Connect</h4>
+                   <div class="social-links">
+                       <a href="#"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                       <a href="#"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+                       <a href="#"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2"/></svg></a>
+                       <a href="#"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor"/></svg></a>
+                   </div>
+               </div>
+           </div>
+           <div class="footer-bottom">
+               <p>&copy; 2024 Philippines History. All rights reserved.</p>
+           </div>
+       </div>
+   </footer>
+
+   <script>
+       // Navbar scroll effect
+       const navbar = document.getElementById('navbar');
+       window.addEventListener('scroll', () => {
+           if (window.scrollY > 100) {
+               navbar.classList.add('scrolled');
+           } else {
+               navbar.classList.remove('scrolled');
+           }
+       });
+
+       // Scroll reveal animation
+       const reveals = document.querySelectorAll('.reveal');
+       
+       const revealOnScroll = () => {
+           reveals.forEach(element => {
+               const windowHeight = window.innerHeight;
+               const elementTop = element.getBoundingClientRect().top;
+               const elementVisible = 100;
+               
+               if (elementTop < windowHeight - elementVisible) {
+                   element.classList.add('active');
+               }
+           });
+       };
+
+       window.addEventListener('scroll', revealOnScroll);
+       revealOnScroll();
+
+       // Timeline progress animation
+       const timelineProgress = document.getElementById('timelineProgress');
+       const timelineSection = document.querySelector('.timeline');
+       
+       const animateTimeline = () => {
+           const rect = timelineSection.getBoundingClientRect();
+           const windowHeight = window.innerHeight;
+           
+           if (rect.top < windowHeight && rect.bottom > 0) {
+               const scrolled = (windowHeight - rect.top) / (windowHeight + rect.height);
+               const progress = Math.min(Math.max(scrolled * 150, 0), 100);
+               timelineProgress.style.height = progress + '%';
+           }
+       };
+
+       window.addEventListener('scroll', animateTimeline);
+
+       // Smooth scroll for navigation links
+       document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+           anchor.addEventListener('click', function (e) {
+               e.preventDefault();
+               const target = document.querySelector(this.getAttribute('href'));
+               if (target) {
+                   target.scrollIntoView({
+                       behavior: 'smooth',
+                       block: 'start'
+                   });
+               }
+           });
+       });
+   </script>
+
+</body>
+</html>
